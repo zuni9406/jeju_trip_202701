@@ -126,6 +126,9 @@ function Compose({ me, pickMe, onClose, onDone }: { me: string | null; pickMe: (
         setMsg(`사진 준비 중 ${i + 1}/${files.length}`);
         fd.append("photos", await shrink(files[i]), `photo${i}.jpg`);
       }
+      let size = 0;
+      fd.getAll("photos").forEach((f) => { if (f instanceof Blob) size += f.size; });
+      if (size > 4 * 1024 * 1024) throw new Error("사진 용량이 너무 커요. 장수를 줄여 주세요");
       setMsg("올리는 중…");
       const r = await fetch("/api/posts", { method: "POST", body: fd });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "다시 시도해 주세요");

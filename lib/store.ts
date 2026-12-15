@@ -161,6 +161,8 @@ let inst: Store | null = null;
 export function store(): Store {
   if (inst) return inst;
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!(url && key) && process.env.VERCEL)
+    throw new Error("Vercel 환경 변수에 SUPABASE_URL과 SUPABASE_SERVICE_ROLE_KEY를 넣어 주세요");
   inst = url && key ? new SupabaseStore(url, key) : new FileStore();
   return inst;
 }
