@@ -35,6 +35,10 @@ alter table public.trip enable row level security;
 alter table public.posts enable row level security;
 alter table public.replies enable row level security;
 
+-- 서버(service_role)가 표를 읽고 쓸 수 있게 권한을 명시해요.
+grant usage on schema public to service_role;
+grant all on table public.trip, public.posts, public.replies to service_role;
+
 -- 사진 저장용 비공개 버킷
 insert into storage.buckets (id, name, public)
 values ('photos', 'photos', false)
