@@ -11,7 +11,7 @@ const has = (x: unknown) => x !== undefined && x !== null && x !== "";
 
 /* ---------- 홈 ---------- */
 export function Home() {
-  const { S, edit, setDay, setMapSel, go } = useTrip();
+  const { S, live, edit, setDay, setMapSel, go } = useTrip();
   const [today, setToday] = useState<Date | null>(null);
   useEffect(() => setToday(todayMidnight()), []);
   const D = days(S);
@@ -23,7 +23,7 @@ export function Home() {
     else if (today <= en) { dd = 1 - diff + "일차"; ddTxt = "지금 제주에 있어요"; }
     else { dd = "추억"; ddTxt = "다녀온 여행이에요"; }
   }
-  const wx = S.weather || {};
+  const wx = live || S.weather || {};
   const det = ([["최고/최저", has(wx.hi) ? `${wx.hi}° / ${has(wx.lo) ? wx.lo : "-"}°` : ""], ["강수", wx.rain], ["바람", wx.wind], ["습도", wx.hum]] as [string, string | undefined][]).filter((x) => has(x[1]));
   const fl = S.flights[0], tp = S.budget.reduce((a, b) => a + (+b.plan || 0), 0);
   const sum: [string, string, React.ReactNode, string][] = [

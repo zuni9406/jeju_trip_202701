@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import type { Role, Trip } from "@/lib/types";
+import type { Role, Trip, Weather } from "@/lib/types";
 import { normalize, setP, getP } from "@/lib/trip";
 import { Mascot } from "./Mascot";
 import { Home, Taste, MapView, Plan, Move, Book, Money } from "./views";
@@ -13,6 +13,7 @@ const DRAFT = "jeju-draft";
 
 type Ctx = {
   S: Trip;
+  live: Weather | null;
   role: Role;
   edit: boolean;
   update: (path: string, val: unknown) => void;
@@ -32,7 +33,17 @@ export const useTrip = () => {
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 
-export default function TripApp({ initial, initialVersion, role }: { initial: Trip; initialVersion: number; role: Role }) {
+export default function TripApp({ initial, initialVersion, role, initialWeather }: { initial: Trip; initialVersion: number; role: Role; initialWeather: Weather | null }) {
+  const [live, setLive] = useState<Weather | null>(initialWeather);
+  /* 열어 둔 화면도 30분마다 날씨를 새로 받아요 (서버는 1시간 캐시) */
+  useEffect(() => {
+    const t = setInterval(async () => {
+      if (document.hidden) return;
+      const r = await fetch("/api/weather", { cache: "no-store" }).catch(() => null);
+      if (r && r.ok) { const j = await r.json(); if (j.weather) setLive(j.weather); }
+    }, 30 * 60 * 1000);
+    return () => clearInterval(t);
+  }, []);
   const [saved, setSaved] = useState<Trip>(() => normalize(clone(initial)));
   const [version, setVersion] = useState(initialVersion);
   const [S, setS] = useState<Trip>(() => normalize(clone(initial)));
@@ -153,7 +164,7 @@ export default function TripApp({ initial, initialVersion, role }: { initial: Tr
     location.href = "/login";
   }
 
-  const ctx: Ctx = { S, role, edit, update, listAct, toast, go, day, setDay, mapSel, setMapSel, pinIdx, setPinIdx };
+  const ctx: Ctx = { S, live, role, edit, update, listAct, toast, go, day, setDay, mapSel, setMapSel, pinIdx, setPinIdx };
   const View = { home: Home, taste: Taste, map: MapView, plan: Plan, move: Move, book: Book, money: Money, log: Log }[cur];
   const editable = !["taste", "log"].includes(cur);
 

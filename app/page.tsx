@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { currentRole } from "@/lib/auth";
 import { store } from "@/lib/store";
 import TripApp from "@/components/TripApp";
+import { liveWeather } from "@/lib/weather";
 import type { Trip } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -33,5 +34,6 @@ export default async function Page() {
       </div></main>
     );
   }
-  return <TripApp initial={trip.data} initialVersion={trip.version} role={role} />;
+  const weather = await liveWeather();
+  return <TripApp initial={trip.data} initialVersion={trip.version} role={role} initialWeather={weather} />;
 }

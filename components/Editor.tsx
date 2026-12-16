@@ -59,6 +59,7 @@ export function HomePanel() {
       </div>
       <div style={{ marginTop: 10 }}><Fld l="소개 문구" p="intro" area /></div>
       <h3 style={{ marginTop: 22 }}>지도 아래 날씨 카드</h3>
+      <p className="sample" style={{ margin: "0 0 8px" }}>날씨는 1시간마다 자동으로 바뀌어요. 아래 값은 자동 날씨를 받아오지 못할 때만 보여요.</p>
       <div className="g">
         <Fld l="현재 기온 (°C)" p="weather.temp" /><Fld l="하늘" p="weather.sky" ph="맑음, 비, 눈" />
         <Fld l="최고 기온" p="weather.hi" /><Fld l="최저 기온" p="weather.lo" />
