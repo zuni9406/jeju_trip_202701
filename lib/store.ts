@@ -18,7 +18,11 @@ interface Store {
   deletePost(id: string): Promise<void>;
   addReply(r: Omit<Reply, "id" | "at">): Promise<void>;
   getPhoto(id: string): Promise<Photo | null>;
+  getStatuses(): Promise<Statuses>;
+  setStatus(id: string, text: string): Promise<Statuses>;
 }
+
+export type Statuses = Record<string, { text: string; at: number }>;
 
 const SAFE_ID = /^[A-Za-z0-9._-]{1,80}$/;
 const ext = (t: string) => (t === "image/png" ? "png" : t === "image/webp" ? "webp" : "jpg");
@@ -92,6 +96,20 @@ class SupabaseStore implements Store {
     if (error || !data) return null;
     return { bytes: Buffer.from(await data.arrayBuffer()), type: typeOf(id) };
   }
+  // 상태메시지는 사진 버킷의 JSON 파일 하나에 저장해요 (표를 따로 만들 필요 없음).
+  async getStatuses(): Promise<Statuses> {
+    const { data, error } = await this.db.storage.from(this.bucket).download("meta/statuses.json");
+    if (error || !data) return {};
+    try { return JSON.parse(await data.text()); } catch { return {}; }
+  }
+  async setStatus(id: string, text: string) {
+    const all = await this.getStatuses();
+    all[id] = { text, at: Date.now() };
+    const { error } = await this.db.storage.from(this.bucket)
+      .upload("meta/statuses.json", Buffer.from(JSON.stringify(all)), { contentType: "application/json", upsert: true });
+    if (error) throw error;
+    return all;
+  }
 }
 
 /* ---------- 로컬 파일 (개발용) ---------- */
@@ -154,6 +172,15 @@ class FileStore implements Store {
     } catch {
       return null;
     }
+  }
+  async getStatuses() {
+    return this.read<Statuses>("statuses.json", {});
+  }
+  async setStatus(id: string, text: string) {
+    const all = await this.getStatuses();
+    all[id] = { text, at: Date.now() };
+    await this.write("statuses.json", all);
+    return all;
   }
 }
 

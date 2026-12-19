@@ -5,6 +5,7 @@ import JejuMap from "./JejuMap";
 import { Mascot } from "./Mascot";
 import { Character } from "./Characters";
 import { HeroScene, Cloud } from "./Scene";
+import { StatusBoard } from "./StatusBoard";
 import { HOSPITALS } from "@/lib/hospitals";
 import { BookPanel, HomePanel, MapPanel, MoneyPanel, MovePanel, PlanPanel } from "./Editor";
 import { CATS, CH, MOD, TH, cat, days, pd, svOf, todayMidnight, won } from "@/lib/trip";
@@ -50,12 +51,6 @@ export function Home() {
             <h1>{S.title}</h1>
             <p>{S.intro}</p>
             <div className="dday"><b>{dd}</b><span>{ddTxt}</span></div>
-            <div className="who">
-              {S.members.map((m) => {
-                const r = svOf(S, m);
-                return <span key={m.id}>{r && CH[r.top] && <Character type={r.top} size={30} />}{m.nick}{m.role ? " · " + m.role : ""}</span>;
-              })}
-            </div>
           </div>
           <div>
             <div className="mapbox"><JejuMap places={S.places} onPick={(id) => { setMapSel(id); go("map"); }} /></div>
@@ -73,7 +68,8 @@ export function Home() {
             </div>
           </div>
         </div>
-        <HeroScene chars={S.members.map((m) => svOf(S, m)?.top).filter((t): t is string => !!t)} />
+        <div className="wrap boardwrap"><StatusBoard /></div>
+        <HeroScene chars={S.members.flatMap((m) => { const t = svOf(S, m)?.top; return t ? [{ type: t, id: m.id, nick: m.nick }] : []; })} />
       </div>
       <div className="band"><div className="wrap">
         {edit && <HomePanel />}
@@ -98,8 +94,17 @@ export function Home() {
 
 /* ---------- 취향 ---------- */
 export function Taste() {
-  const { S } = useTrip();
+  const { S, focus } = useTrip();
   const L = S.survey;
+  useEffect(() => {
+    if (!focus) return;
+    const el = document.getElementById("pp-" + focus.split("#")[0]);
+    if (!el) return;
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    el.classList.remove("focus");
+    void el.offsetWidth;
+    el.classList.add("focus");
+  }, [focus]);
   const tot: Record<string, number> = {};
   Object.keys(TH).forEach((k) => (tot[k] = 0));
   L.forEach((r) => { for (const k in tot) tot[k] += +r.sc[k] || 0; });
@@ -118,7 +123,7 @@ export function Taste() {
         {L.map((r) => {
           const t = TH[r.top] || TH.food, t2 = TH[r.t2] || TH.rest, c = CH[r.top] || CH.food, m = S.members.find((x) => (x.sv || x.nick) === r.n);
           return (
-            <div className="pp" key={r.n}>
+            <div className="pp" key={r.n} id={m ? "pp-" + m.id : undefined}>
               <div className="av" style={{ background: t[2] + "22" }}><Character type={r.top} size={84} title={c[1]} /></div>
               <div className="nm">{m ? m.nick : r.n}{m?.role && <small style={{ fontFamily: "Pretendard", fontSize: 14, color: "var(--mute)" }}> {m.role}</small>}</div>
               <div className="ty" style={{ color: t[2] }}>{MOD[r.t2] || ""} {c[1]}</div>

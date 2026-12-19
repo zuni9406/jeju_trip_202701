@@ -22,6 +22,8 @@ type Ctx = {
   toast: (m: string) => void;
   go: (v: View) => void;
   day: number; setDay: (d: number) => void;
+  /** #taste/m3 처럼 해시 뒤에 붙은 대상 (예: 가족 id) */
+  focus: string | null;
   mapSel: string | null; setMapSel: (id: string | null) => void;
   pinIdx: number; setPinIdx: (i: number) => void;
 };
@@ -50,6 +52,7 @@ export default function TripApp({ initial, initialVersion, role, initialWeather 
   const [S, setS] = useState<Trip>(() => normalize(clone(initial)));
   const [edit, setEdit] = useState(false);
   const [cur, setCur] = useState<View>("home");
+  const [focus, setFocus] = useState<string | null>(null);
   const [day, setDay] = useState(0);
   const [mapSel, setMapSel] = useState<string | null>(null);
   const [pinIdx, setPinIdx] = useState(-1);
@@ -68,9 +71,10 @@ export default function TripApp({ initial, initialVersion, role, initialWeather 
   /* 해시 라우팅 */
   useEffect(() => {
     const route = () => {
-      const h = location.hash.slice(1) as View;
+      const [h, arg] = location.hash.slice(1).split("/") as [View, string | undefined];
       setCur(VIEWS.includes(h) ? h : "home");
-      if (VIEWS.includes(h)) window.scrollTo(0, 0);
+      setFocus(arg ? decodeURIComponent(arg) + "#" + Date.now() : null);
+      if (VIEWS.includes(h) && !arg) window.scrollTo(0, 0);
     };
     route();
     window.addEventListener("hashchange", route);
@@ -165,7 +169,7 @@ export default function TripApp({ initial, initialVersion, role, initialWeather 
     location.href = "/login";
   }
 
-  const ctx: Ctx = { S, live, role, edit, update, listAct, toast, go, day, setDay, mapSel, setMapSel, pinIdx, setPinIdx };
+  const ctx: Ctx = { S, live, focus, role, edit, update, listAct, toast, go, day, setDay, mapSel, setMapSel, pinIdx, setPinIdx };
   const View = { home: Home, taste: Taste, map: MapView, plan: Plan, move: Move, book: Book, money: Money, log: Log }[cur];
   const editable = !["taste", "log"].includes(cur);
 

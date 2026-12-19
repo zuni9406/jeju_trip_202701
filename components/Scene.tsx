@@ -98,7 +98,7 @@ export function Waves({ y, w, h = 38 }: { y: number; w: number; h?: number }) {
 }
 
 /** 홈 상단에 깔리는 가로 풍경 */
-export function HeroScene({ chars = [] }: { chars?: string[] }) {
+export function HeroScene({ chars = [] }: { chars?: { type: string; id: string; nick: string }[] }) {
   const XS = [380, 480, 580, 960, 1060, 660, 880];
   const W = 1400, H = 230;
   return (
@@ -120,7 +120,11 @@ export function HeroScene({ chars = [] }: { chars?: string[] }) {
         <Tree x={1260} y={206} s={0.85} seed={5} />
         <Tree x={1350} y={216} s={1.12} seed={6} />
         <Flower x={530} y={220} r={8} /><Flower x={1010} y={222} r={7} />
-        {chars.slice(0, 7).map((t, i) => <CharArt key={i} type={t} x={XS[i]} y={222} s={0.92} flip={i >= 3 && i < 5} />)}
+        {chars.slice(0, 7).map((c, i) => (
+          <a key={c.id} href={`#taste/${c.id}`} className="schar" aria-label={`${c.nick}의 취향 보기`}>
+            <CharArt type={c.type} x={XS[i]} y={222} s={0.92} flip={i >= 3 && i < 5} />
+          </a>
+        ))}
         <WalkingTangerine x={chars.length > 5 ? 320 : 760} y={222} s={0.8} flip={chars.length > 5} />
       </g>
     </svg>
