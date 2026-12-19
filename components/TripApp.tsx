@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { Role, Trip, Weather } from "@/lib/types";
 import { normalize, setP, getP } from "@/lib/trip";
 import { Mascot } from "./Mascot";
+import { CrayonDefs } from "./Scene";
 import { Home, Taste, MapView, Plan, Move, Book, Money } from "./views";
 import { Log } from "./Log";
 
@@ -170,6 +171,7 @@ export default function TripApp({ initial, initialVersion, role, initialWeather 
 
   return (
     <TripCtx.Provider value={ctx}>
+      <CrayonDefs />
       <nav>
         <div className="wrap">
           <a className="brand" href="#home"><Mascot size={30} /><span>{S.brand}</span></a>

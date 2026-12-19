@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { useTrip } from "./TripApp";
 import JejuMap from "./JejuMap";
 import { Mascot } from "./Mascot";
+import { Character } from "./Characters";
+import { HeroScene, Cloud } from "./Scene";
 import { BookPanel, HomePanel, MapPanel, MoneyPanel, MovePanel, PlanPanel } from "./Editor";
 import { CATS, CH, MOD, TH, cat, days, pd, svOf, todayMidnight, won } from "@/lib/trip";
 
@@ -40,6 +42,7 @@ export function Home() {
             <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDuration: `${9 + ((i * 7) % 11)}s`, animationDelay: `-${(i * 13) % 17}s`, transform: `scale(${0.5 + (i % 4) * 0.25})` }} />
           ))}
         </div>
+        <Cloud className="cloud c1" /><Cloud className="cloud c2" />
         <div className="wrap">
           <div>
             <div className="kick">{S.kicker}</div>
@@ -49,7 +52,7 @@ export function Home() {
             <div className="who">
               {S.members.map((m) => {
                 const r = svOf(S, m);
-                return <span key={m.id}>{r && CH[r.top] ? CH[r.top][0] + " " : ""}{m.nick}{m.role ? " · " + m.role : ""}</span>;
+                return <span key={m.id}>{r && CH[r.top] && <Character type={r.top} size={30} />}{m.nick}{m.role ? " · " + m.role : ""}</span>;
               })}
             </div>
           </div>
@@ -69,6 +72,7 @@ export function Home() {
             </div>
           </div>
         </div>
+        <HeroScene chars={S.members.map((m) => svOf(S, m)?.top).filter((t): t is string => !!t)} />
       </div>
       <div className="band"><div className="wrap">
         {edit && <HomePanel />}
@@ -114,7 +118,7 @@ export function Taste() {
           const t = TH[r.top] || TH.food, t2 = TH[r.t2] || TH.rest, c = CH[r.top] || CH.food, m = S.members.find((x) => (x.sv || x.nick) === r.n);
           return (
             <div className="pp" key={r.n}>
-              <div className="av" style={{ background: t[2] + "22" }}>{c[0]}</div>
+              <div className="av" style={{ background: t[2] + "22" }}><Character type={r.top} size={84} title={c[1]} /></div>
               <div className="nm">{m ? m.nick : r.n}{m?.role && <small style={{ fontFamily: "Pretendard", fontSize: 14, color: "var(--mute)" }}> {m.role}</small>}</div>
               <div className="ty" style={{ color: t[2] }}>{MOD[r.t2] || ""} {c[1]}</div>
               <div className="sample">{c[2]}</div>

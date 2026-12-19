@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#f1f5f8,#091118);--card:light-dark(#ffffff,#111f29);--ink:light-dark(#14222c,#eaf1f5);--mute:light-dark(#62727e,#93a6b3);--line:light-dark(#dbe4ea,#1f3441);--sea:light-dark(#1b3445,#0c1c26);--sea2:light-dark(#2a4b60,#14303f);--frost:light-dark(#e6eef3,#15283a);--cam:light-dark(#c62f43,#ff6b7d);--tan:#ff8a1f;--tan2:light-dark(#d26405,#ffa552);--serif:"Gowun Batang",serif}
+:root{color-scheme:light;--bg:#f4efe4;--card:#fffcf5;--ink:#2b2a26;--mute:#776f62;--line:#e2d8c4;--edge:#3a3630;--sea:#2340a8;--sea2:#4a68c9;--frost:#ece3d0;--cam:#e2432f;--leaf:#317a42;--sky:#cfe4e8;--tan:#ff8a1f;--tan2:#cf5a06;--serif:"Jua",Pretendard,sans-serif;--hand:26px 22px 28px 20px/22px 28px 20px 26px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
@@ -182,3 +182,91 @@ footer{background:var(--sea);color:#cddce6;text-align:center;font-size:14px;padd
 .login input{min-height:50px;padding:10px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;text-align:center}
 .login input::placeholder{color:#9fb6c4}
 .login .err{color:#ffc58f;min-height:1.6em}
+
+
+/* ===== 크레용 겨울 제주 테마 ===== */
+body{font-family:Pretendard,"Gowun Dodum","Apple SD Gothic Neo",sans-serif;background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-weight:400;letter-spacing:-.01em}
+h2{color:var(--ink)}
+a{color:var(--cam)}
+.card,.ticket,.pp,.post,.total div,.strip a,.sum .card,.compose{border:2px solid var(--edge);border-radius:var(--hand);box-shadow:3px 4px 0 rgba(43,42,38,.14)}
+.card{box-shadow:3px 4px 0 rgba(43,42,38,.14)}
+.chip{border:2px solid var(--edge);font-weight:600}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--edge);color:#fff}
+.btn{border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge);font-family:var(--serif);font-size:17px;font-weight:400}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.btn.ghost{background:var(--card);border:2px solid var(--edge);box-shadow:0 3px 0 var(--edge)}
+.ib{border:2px solid var(--edge)}
+.tbd{border:2px dashed #c9bda4;color:var(--mute)}
+.empty{border:2px dashed #c9bda4;border-radius:var(--hand);background:color-mix(in srgb,var(--card) 60%,transparent)}
+.lede{color:var(--mute)}
+
+/* nav */
+nav{background:color-mix(in srgb,var(--bg) 90%,transparent);border-bottom:2px solid var(--edge)}
+.brand{font-size:21px;font-weight:400}
+.tabs a{font-weight:600;color:var(--mute)}
+.tabs a.on{background:var(--sea);color:#fff}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#c3dfe6 0%,#dceae6 70%,#e9eedf 100%);color:var(--ink);padding-bottom:0!important}
+.hero h1{font-size:clamp(42px,6.4vw,66px);font-weight:400;color:var(--ink)}
+.hero .kick{color:var(--cam);font-family:var(--serif);font-size:19px;font-weight:400}
+.hero p{color:#46555a}
+.dday b{color:var(--tan);-webkit-text-stroke:2px var(--edge);paint-order:stroke fill;font-weight:400}
+.dday span{color:#46555a;font-weight:600}
+.who span{display:inline-flex;align-items:center;gap:4px;padding:3px 12px 3px 6px;background:rgba(255,252,245,.85);border:2px solid var(--edge);font-weight:600}
+.snow i{background:#5f95c4;opacity:.75;width:6px;height:6px}
+.cloud{position:absolute;width:130px;opacity:.95;animation:drift 26s ease-in-out infinite alternate}
+.cloud.c1{top:26px;left:4%}.cloud.c2{top:90px;right:6%;width:160px;animation-duration:34s}
+@keyframes drift{to{transform:translateX(40px)}}
+.scene{display:block;width:calc(100% + 2*max(5vw,16px));margin:clamp(12px,3vw,28px) calc(-1*max(5vw,16px)) 0;height:clamp(130px,17vw,230px)}
+.hero .mapbox{background:linear-gradient(180deg,#a9def0,#6fcbe6);border:2px solid var(--edge);border-radius:var(--hand);padding:8px}
+.wx{background:rgba(255,252,245,.88);border:2px solid var(--edge);border-radius:var(--hand);color:var(--ink)}
+.wx .now b{font-weight:400}
+.wx ul{color:var(--mute)}.wx ul b{color:var(--ink)}
+.wx a{color:var(--cam)}.wx small{color:var(--mute)}
+.strip b{font-weight:400}
+
+/* taste */
+.av{width:96px;height:96px}
+.pp .nm{font-weight:400}
+
+/* map */
+.mapcard{background:linear-gradient(180deg,#a9def0,#6fcbe6);border:2px solid var(--edge);border-radius:var(--hand)}
+.plist button{border:2px solid var(--line);font-weight:600}
+.plist button[aria-pressed=true]{border-color:var(--edge);background:#fff4e6}
+
+/* plan */
+.tl ol{border-left:3px dashed #c9bda4}
+.tl li::before{background:var(--cam);border:3px solid var(--edge);width:16px;height:16px;left:-9.5px}
+.tl time{color:var(--cam)}
+
+/* money */
+.total .hi{background:var(--sea)}.total .hi b{color:#ffd23f}
+.total b{font-weight:400}
+.bar .t,.hb .t,.tb .t{border:2px solid var(--edge)}
+.bar .t i{background:var(--sea2)}
+
+/* move */
+.ticket .route b{font-weight:400}
+
+/* log */
+.post .place{font-weight:400}
+.post .meta .who{display:inline-flex;align-items:center;gap:4px}
+
+/* editor & misc */
+.edp{border:2.5px dashed var(--tan);border-radius:var(--hand)}
+#ebar{background:var(--sea);border:2px solid var(--edge)}
+footer{background:var(--leaf);color:#f4efe4;border-top:2px solid var(--edge);font-family:var(--serif);font-size:16px}
+
+/* login */
+.login{background:linear-gradient(180deg,#c3dfe6,#e9eedf);color:var(--ink)}
+.login h1{font-weight:400;font-size:40px}
+.login p{color:#46555a}
+.login input{background:var(--card);color:var(--ink);border:2px solid var(--edge)}
+.login input::placeholder{color:var(--mute)}
+.login .err{color:var(--cam)}
+#ebar .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7);box-shadow:none}
+#ebar .btn{box-shadow:none}
+.hero .wrap{z-index:1}.cloud{z-index:0}
+@media(max-width:820px){.cloud.c2{top:auto;bottom:clamp(150px,30vw,240px);width:110px}.cloud.c1{width:90px;top:12px;left:auto;right:4%}}

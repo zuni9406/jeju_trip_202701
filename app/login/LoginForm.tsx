@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { Mascot } from "@/components/Mascot";
+import { Character } from "@/components/Characters";
+import { CrayonDefs } from "@/components/Scene";
 
 export default function LoginForm() {
   const [pw, setPw] = useState("");
@@ -19,8 +21,11 @@ export default function LoginForm() {
   }
   return (
     <main className="login">
+      <CrayonDefs />
       <form onSubmit={submit}>
-        <div style={{ display: "grid", placeItems: "center" }}><Mascot size={84} /></div>
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 2 }}>
+          <Character type="nature" size={64} /><Character type="food" size={72} /><Mascot size={84} /><Character type="nw" size={72} /><Character type="rest" size={64} />
+        </div>
         <h1>우리집 제주</h1>
         <p>가족끼리만 보는 여행 앱이에요.<br />가족 비밀번호를 넣어 주세요.</p>
         <input type="password" autoComplete="current-password" aria-label="가족 비밀번호" placeholder="가족 비밀번호" value={pw} onChange={(e) => setPw(e.target.value)} autoFocus />

@@ -26,29 +26,37 @@ const [ux, uy] = P(126.955, 33.505);
 const LABELS: [string, number, number, string][] = [
   ["제주시", 126.5, 33.488, "rg"], ["서귀포시", 126.56, 33.262, "rg"], ["애월", 126.33, 33.44, "rg sm"], ["성산", 126.9, 33.43, "rg sm"], ["중문", 126.42, 33.262, "rg sm"],
 ];
-const CSS = `.rg{font:600 15px Pretendard,sans-serif;fill:#7c8a86;text-anchor:middle}.rg.sm{font-size:12px;fill:#97a39f}.rg.sea{font-size:12px;fill:#cddce6}.pl{font:700 13px Pretendard,sans-serif;fill:#14222c;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}.pn{font:800 12px Pretendard,sans-serif;fill:#fff;text-anchor:middle}`;
+const TREES: [number, number][] = [[126.3, 33.43], [126.68, 33.5], [126.8, 33.33], [126.25, 33.27], [126.62, 33.28], [126.43, 33.47]];
+const CSS = `.rg{font:400 16px Jua,Pretendard,sans-serif;fill:#244a2c;text-anchor:middle;paint-order:stroke;stroke:#f4efe4;stroke-width:3px}.rg.sm{font-size:13px}.rg.hl{fill:#2340a8}.rg.sea{font-size:13px;fill:#1f4f8a;stroke:none}.pl{font:400 14px Jua,Pretendard,sans-serif;fill:#2b2a26;text-anchor:middle;paint-order:stroke;stroke:#fffaf0;stroke-width:4px;stroke-linejoin:round}.pn{font:800 12px Pretendard,sans-serif;fill:#fff;text-anchor:middle}`;
 
 function Base() {
   return (
     <>
-      <path d={smooth(coastPx.map(([x, y]) => [x + 4, y + 8]))} fill="#000" opacity=".25" />
-      <path d={smooth(coastPx)} fill="#e9ece8" stroke="#fff" strokeWidth="2.5" />
-      <path d={ring(0.74)} fill="#dfe5df" />
-      <path d={ring(0.5)} fill="#d0dad1" />
-      <path d={ring(0.3)} fill="#eef3f6" />
-      <path d={ring(0.17)} fill="#f7fafc" />
-      <path d={ring(0.07)} fill="#ffffff" />
-      <ellipse cx={f1(ux)} cy={f1(uy)} rx="14" ry="10" fill="#e9ece8" stroke="#fff" strokeWidth="2" />
+      <g filter="url(#crayon)">
+      <path d={smooth(coastPx.map(([x, y]) => [x + 3, y + 7]))} fill="#1f73d6" opacity=".35" />
+      <path d={smooth(coastPx)} fill="#ecd9a8" stroke="#2b2a26" strokeWidth="2.5" />
+      <path d={ring(0.86)} fill="#8cc47a" />
+      <path d={ring(0.62)} fill="#62ab62" />
+      <path d={ring(0.36)} fill="#2340a8" />
+      <path d={ring(0.2)} fill="#ffffff" />
+      <ellipse cx={f1(ux)} cy={f1(uy)} rx="14" ry="10" fill="#8cc47a" stroke="#2b2a26" strokeWidth="2" />
+      {TREES.map(([lng, lat], i) => { const [x, y] = P(lng, lat); return (
+        <g key={i} transform={`translate(${f1(x)},${f1(y)})`}>
+          <rect x="-1.5" y="0" width="3" height="7" fill="#8a5a33" />
+          <circle cx="0" cy="-3" r="7" fill="#2c6b3a" /><circle cx="-2.5" cy="-5" r="2.2" fill="#e2432f" /><circle cx="3" cy="-1" r="2" fill="#e2432f" />
+        </g>); })}
+      </g>
       {LABELS.map(([t, lng, lat, c]) => {
         const [x, y] = P(lng, lat);
         return <text key={t} x={f1(x)} y={f1(y)} className={c}>{t}</text>;
       })}
       <text x={f1(ux)} y={f1(uy - 16)} className="rg sea">우도</text>
-      <g transform={`translate(${f1(hx)},${f1(hy)})`}>
-        <path d="M-10 5 L0 -10 L10 5Z" fill="#9fb0a6" />
-        <path d="M-5 -2.5 L0 -10 L5 -2.5Z" fill="#fff" />
+      <g transform={`translate(${f1(hx)},${f1(hy + 14)})`}>
+        <circle cx="-8" cy="0" r="2.6" fill="#1e1a16" /><circle cx="8" cy="0" r="2.6" fill="#1e1a16" />
+        <path d="M-4 5 q4 4 8 0" stroke="#1e1a16" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <circle cx="-14" cy="5" r="3" fill="#ff7c8e" opacity=".6" /><circle cx="14" cy="5" r="3" fill="#ff7c8e" opacity=".6" />
       </g>
-      <text x={f1(hx)} y={f1(hy + 23)} className="rg">한라산</text>
+      <text x={f1(hx)} y={f1(hy + 40)} className="rg hl">한라산</text>
     </>
   );
 }
@@ -95,7 +103,7 @@ export default function JejuMap(props: {
             onClick={pick}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick?.(p.id); } }}>
             <circle cx={f1(x)} cy={f1(y + 3)} r={rad} fill="#000" opacity=".2" />
-            <circle cx={f1(x)} cy={f1(y)} r={rad} fill={col} stroke="#fff" strokeWidth="2.5" />
+            <circle cx={f1(x)} cy={f1(y)} r={rad} fill={col} stroke="#2b2a26" strokeWidth="2.2" />
             {ri > -1 && <text x={f1(x)} y={f1(y + 4.5)} className="pn">{ri + 1}</text>}
             {(labels || big) && <text x={f1(x)} y={f1(y - 17)} className="pl">{p.n}</text>}
           </g>
