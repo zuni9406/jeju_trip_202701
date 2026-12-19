@@ -146,7 +146,7 @@ function Compose({ me, pickMe, onClose, onDone }: { me: string | null; pickMe: (
       <div>
         <label>누구의 기록인가요?</label>
         <div className="filters" style={{ marginTop: 0 }}>
-          {S.members.map((m) => { const t = svOf(S, m)?.top; return <button key={m.id} type="button" className="chip" style={{ display: "inline-flex", alignItems: "center", gap: 4 }} aria-pressed={m.nick === me} onClick={() => pickMe(m.nick)}>{t && <Character type={t} size={28} />}{m.nick}</button>; })}
+          {S.members.map((m) => { const t = svOf(S, m)?.top; return <button key={m.id} type="button" className="chip" style={{ display: "inline-flex", alignItems: "center", gap: 4 }} aria-pressed={m.nick === me} onClick={() => pickMe(m.nick)}>{t && <Character type={t} who={m.id} size={28} />}{m.nick}</button>; })}
         </div>
       </div>
       <div className="grid2">
@@ -207,7 +207,7 @@ function PostCard({ p, me, reload }: { p: Post; me: string | null; reload: () =>
     <article className="post">
       {!!p.photos.length && <div className="ph">{p.photos.map((id) => <img key={id} src={`/api/photo/${encodeURIComponent(id)}`} alt="" loading="lazy" />)}</div>}
       <div className="bd">
-        <div className="meta"><b className="who">{ty && <Character type={ty} size={34} />}{p.who}</b><span>DAY {(+p.day || 0) + 1}</span><span>{fmt(p.at)}</span>{rt > 0 && <span style={{ color: "var(--tan2)", fontWeight: 700 }}>귤 {rt}개</span>}</div>
+        <div className="meta"><b className="who">{ty && <Character type={ty} who={mem?.id} size={34} />}{p.who}</b><span>DAY {(+p.day || 0) + 1}</span><span>{fmt(p.at)}</span>{rt > 0 && <span style={{ color: "var(--tan2)", fontWeight: 700 }}>귤 {rt}개</span>}</div>
         {p.place && <div className="place">{p.place}</div>}
         {p.text && <p>{p.text}</p>}
         <div className="reps">

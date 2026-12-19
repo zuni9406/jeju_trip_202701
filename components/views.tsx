@@ -124,7 +124,7 @@ export function Taste() {
           const t = TH[r.top] || TH.food, t2 = TH[r.t2] || TH.rest, c = CH[r.top] || CH.food, m = S.members.find((x) => (x.sv || x.nick) === r.n);
           return (
             <div className="pp" key={r.n} id={m ? "pp-" + m.id : undefined}>
-              <div className="av" style={{ background: t[2] + "22" }}><Character type={r.top} size={84} title={c[1]} /></div>
+              <div className="av" style={{ background: t[2] + "22" }}><Character type={r.top} who={m?.id} size={84} title={c[1]} /></div>
               <div className="nm">{m ? m.nick : r.n}{m?.role && <small style={{ fontFamily: "Pretendard", fontSize: 14, color: "var(--mute)" }}> {m.role}</small>}</div>
               <div className="ty" style={{ color: t[2] }}>{MOD[r.t2] || ""} {c[1]}</div>
               <div className="sample">{c[2]}</div>

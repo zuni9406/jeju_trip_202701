@@ -105,7 +105,7 @@ export function StatusBoard() {
               </button>
             )}
             <a className="who2" href={`#taste/${m.id}`} aria-label={`${m.nick}의 취향 보기`}>
-              {ty ? <Character type={ty} size={64} /> : <Mascot size={56} />}
+              {ty ? <Character type={ty} who={m.id} size={64} /> : <Mascot size={56} />}
               <b>{m.nick}{m.role ? <em> · {m.role}</em> : null}</b>
             </a>
           </div>

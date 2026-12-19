@@ -122,7 +122,7 @@ export function HeroScene({ chars = [] }: { chars?: { type: string; id: string; 
         <Flower x={530} y={220} r={8} /><Flower x={1010} y={222} r={7} />
         {chars.slice(0, 7).map((c, i) => (
           <a key={c.id} href={`#taste/${c.id}`} className="schar" aria-label={`${c.nick}의 취향 보기`}>
-            <CharArt type={c.type} x={XS[i]} y={222} s={0.92} flip={i >= 3 && i < 5} />
+            <CharArt type={c.type} who={c.id} x={XS[i]} y={222} s={0.92} flip={i >= 3 && i < 5} />
           </a>
         ))}
         <WalkingTangerine x={chars.length > 5 ? 320 : 760} y={222} s={0.8} flip={chars.length > 5} />

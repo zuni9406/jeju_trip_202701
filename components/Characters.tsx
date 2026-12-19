@@ -27,8 +27,41 @@ function Harubang() {
   );
 }
 
+/** 손에 드는 소품: 가족마다 따로 줄 수 있어요. */
+type Prop = "camera" | "acorn";
+const PROPS: Record<string, Prop> = { m1: "camera", m5: "acorn" };
+
+function CameraProp() {
+  return (
+    <g>
+      <path d="M50 74 q-8 0 -10 -8 M52 74 q8 0 12 -8" stroke="#4f9d4c" strokeWidth="4" fill="none" strokeLinecap="round" />
+      <rect x="37" y="58" width="32" height="20" rx="4" fill="#2b2a26" />
+      <rect x="42" y="54" width="9" height="5" rx="1.5" fill="#2b2a26" />
+      <circle cx="53" cy="68" r="7" fill="#7fb2d6" stroke="#f4efe4" strokeWidth="2" />
+      <circle cx="51" cy="66" r="2" fill="#fff" opacity=".8" />
+      <circle cx="64" cy="62" r="1.8" fill="#ffd23f" />
+      <circle cx="39" cy="66" r="3.4" fill="#5fb150" /><circle cx="67" cy="66" r="3.4" fill="#5fb150" />
+      <path d="M74 54 l5 -4 M76 60 h6 M72 49 l2 -5" stroke="#ffd23f" strokeWidth="2.2" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function AcornProp() {
+  return (
+    <g>
+      <path d="M51 72 q10 0 17 -6" stroke="#4f9d4c" strokeWidth="4" fill="none" strokeLinecap="round" />
+      <ellipse cx="76" cy="64" rx="7.5" ry="9" fill="#c27a3a" />
+      <ellipse cx="73.5" cy="62" rx="2" ry="3.4" fill="#e3a468" opacity=".8" />
+      <path d="M67 57 C67 51 85 51 85 57 C85 60 67 60 67 57 Z" fill="#7a4a24" />
+      <path d="M70 55.5 h12 M71 58 h10" stroke="#5a3418" strokeWidth="1.1" />
+      <path d="M76 52 q1 -4 4 -5" stroke="#5a3418" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <circle cx="68" cy="66" r="3.6" fill="#5fb150" />
+    </g>
+  );
+}
+
 /** 숲멍 고사리 (자연힐링) */
-function Gosari() {
+function Gosari({ prop }: { prop?: Prop }) {
   return (
     <g>
       <ellipse cx="50" cy="94" rx="20" ry="4" fill="#000" opacity=".12" />
@@ -40,6 +73,8 @@ function Gosari() {
       <Smile x={54} y={49} w={7} />
       <Blush x={40} y={48} /><Blush x={68} y={48} />
       <path d="M34 22 q-6 -8 -2 -14 M74 20 q6 -6 4 -12" stroke="#6cbf5a" strokeWidth="3" fill="none" strokeLinecap="round" />
+      {prop === "camera" && <CameraProp />}
+      {prop === "acorn" && <AcornProp />}
     </g>
   );
 }
@@ -151,26 +186,26 @@ function Owl() {
   );
 }
 
-const ART: Record<string, () => React.JSX.Element> = {
+const ART: Record<string, (p: { prop?: Prop }) => React.JSX.Element> = {
   food: Harubang, nature: Gosari, act: Dolphin, nw: Fox, rest: Turtle, photo: Flamingo, night: Owl,
 };
 
 /** 장면 안에 넣는 캐릭터 그룹 (x: 가운데, y: 발 위치) */
-export function CharArt({ type, x = 0, y = 0, s = 1, flip = false }: { type: string; x?: number; y?: number; s?: number; flip?: boolean }) {
+export function CharArt({ type, who, x = 0, y = 0, s = 1, flip = false }: { type: string; who?: string; x?: number; y?: number; s?: number; flip?: boolean }) {
   const A = ART[type] || Harubang;
   return (
     <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s}) translate(-50,-96)`}>
-      <A />
+      <A prop={who ? PROPS[who] : undefined} />
     </g>
   );
 }
 
 /** 단독 캐릭터 그림 */
-export function Character({ type, size = 64, title }: { type: string; size?: number; title?: string }) {
+export function Character({ type, who, size = 64, title }: { type: string; who?: string; size?: number; title?: string }) {
   const A = ART[type] || Harubang;
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
-      <g filter="url(#crayon)"><A /></g>
+      <g filter="url(#crayon)"><A prop={who ? PROPS[who] : undefined} /></g>
     </svg>
   );
 }
