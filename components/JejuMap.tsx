@@ -104,6 +104,7 @@ export default function JejuMap(props: {
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick?.(p.id); } }}>
             <circle cx={f1(x)} cy={f1(y + 3)} r={rad} fill="#000" opacity=".2" />
             <circle cx={f1(x)} cy={f1(y)} r={rad} fill={col} stroke="#2b2a26" strokeWidth="2.2" />
+            {p.c === "hospital" && ri < 0 && <path d={`M${f1(x - 1.8)} ${f1(y - rad * 0.62)}h3.6v${f1(rad * 0.62 - 1.8)}h${f1(rad * 0.62 - 1.8)}v3.6h${f1(-(rad * 0.62 - 1.8))}v${f1(rad * 0.62 - 1.8)}h-3.6v${f1(-(rad * 0.62 - 1.8))}h${f1(-(rad * 0.62 - 1.8))}v-3.6h${f1(rad * 0.62 - 1.8)}z`} fill="#fff" />}
             {ri > -1 && <text x={f1(x)} y={f1(y + 4.5)} className="pn">{ri + 1}</text>}
             {(labels || big) && <text x={f1(x)} y={f1(y - 17)} className="pl">{p.n}</text>}
           </g>

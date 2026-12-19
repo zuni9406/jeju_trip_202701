@@ -5,6 +5,7 @@ import JejuMap from "./JejuMap";
 import { Mascot } from "./Mascot";
 import { Character } from "./Characters";
 import { HeroScene, Cloud } from "./Scene";
+import { HOSPITALS } from "@/lib/hospitals";
 import { BookPanel, HomePanel, MapPanel, MoneyPanel, MovePanel, PlanPanel } from "./Editor";
 import { CATS, CH, MOD, TH, cat, days, pd, svOf, todayMidnight, won } from "@/lib/trip";
 
@@ -161,19 +162,27 @@ export function Taste() {
 }
 
 /* ---------- 지도 ---------- */
+const pinning0 = (edit: boolean, i: number) => edit && i >= 0;
 export function MapView() {
   const { S, edit, mapSel, setMapSel, pinIdx, setPinIdx, update, toast } = useTrip();
   const [shown, setShown] = useState(() => new Set(Object.keys(CATS)));
   const [mapRoute, setMapRoute] = useState(-1);
   const D = days(S);
   const route = mapRoute >= 0 && S.days[mapRoute] ? S.days[mapRoute].items.map((x) => x.p).filter(Boolean) : [];
+  const all = pinning0(edit, pinIdx) ? S.places : [...S.places, ...HOSPITALS];
   const pinning = edit && pinIdx >= 0 ? S.places[pinIdx] : null;
-  const p = S.places.find((x) => x.id === mapSel);
-  const list = S.places.filter((x) => shown.has(x.c));
+  const p = all.find((x) => x.id === mapSel);
+  const hp = HOSPITALS.find((x) => x.id === mapSel);
+  const list = all.filter((x) => shown.has(x.c));
   const toggle = (c: string) => setShown((s) => { const n = new Set(s); n.has(c) ? n.delete(c) : n.add(c); return n; });
 
   let info: React.ReactNode;
   if (pinning) info = <><h3>위치 지정 중: {pinning.n}</h3><p style={{ margin: "4px 0 0", color: "var(--mute)" }}>지도에서 이 장소가 있는 곳을 눌러 주세요.</p></>;
+  else if (hp) info = <>
+    <small style={{ color: cat("hospital")[1], fontWeight: 700 }}>병원 · {hp.level}</small><h3>{hp.n}</h3>
+    <dl style={{ margin: "8px 0" }}><dt>주소</dt><dd>{hp.addr}</dd>{hp.tel && <><dt>대표전화</dt><dd><a href={`tel:${hp.tel}`}>{hp.tel}</a></dd></>}<dt>메모</dt><dd>{hp.m}</dd></dl>
+    <p className="sample" style={{ margin: "0 0 10px" }}>위급하면 먼저 <a href="tel:119"><b>119</b></a>에 전화해요. 구급대가 지금 받을 수 있는 응급실로 안내해 줘요. 외래 진료 시간은 병원마다 달라요.</p>
+    <a href={`https://map.naver.com/p/search/${encodeURIComponent(hp.n + " " + hp.addr.split(" (")[0])}`} target="_blank" rel="noopener">네이버 지도에서 열기</a></>;
   else if (p) info = <><small style={{ color: cat(p.c)[1], fontWeight: 700 }}>{cat(p.c)[0]}</small><h3>{p.n}</h3><p style={{ margin: "4px 0 10px" }}>{p.m}</p><a href={`https://map.naver.com/p/search/${encodeURIComponent(p.n)}`} target="_blank" rel="noopener">네이버 지도에서 열기</a></>;
   else if (mapRoute >= 0 && route.length < 2) info = <><h3>DAY {mapRoute + 1} 경로</h3><p style={{ margin: "4px 0 0", color: "var(--mute)" }}>아직 이 날의 일정이 없어요. 일정에 장소를 넣으면 방문 순서대로 번호와 점선 경로가 이어져요.</p></>;
   else info = <><h3>장소를 눌러 보세요</h3><p style={{ margin: "4px 0 0", color: "var(--mute)" }}>지도 위의 점이나 목록을 누르면 설명과 지도 링크가 나와요.</p></>;
@@ -195,7 +204,7 @@ export function MapView() {
       <div className="mapwrap">
         <div>
           <div id="bigMap" className={"mapcard mapbox" + (pinning ? " pinning" : "")}>
-            <JejuMap places={S.places} cats={pinning ? null : shown} route={route} sel={pinning ? pinning.id : mapSel} labels={!!pinning}
+            <JejuMap places={all} cats={pinning ? null : shown} route={route} sel={pinning ? pinning.id : mapSel} labels={!!pinning}
               onPick={(id) => setMapSel(id)}
               onTap={pinning ? (lng, lat) => {
                 update(`places.${pinIdx}.lng`, +lng.toFixed(4));

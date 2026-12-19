@@ -15,7 +15,7 @@ export const MOD: Record<string, string> = {
   food: "입맛 까다로운", nature: "초록 덕후", act: "에너지 넘치는", nw: "호기심 가득한", rest: "느긋한", photo: "감성 충만한", night: "밤에 빛나는",
 };
 export const CATS: Record<string, [string, string]> = {
-  food: ["맛집", "#ff7a1a"], cafe: ["카페", "#a8683a"], art: ["미술관", "#6f63e6"], spot: ["명소", "#2a9dc4"], stay: ["숙소", "#c62f43"], air: ["공항", "#8a9aa5"],
+  food: ["맛집", "#ff7a1a"], cafe: ["카페", "#a8683a"], art: ["미술관", "#6f63e6"], spot: ["명소", "#2a9dc4"], stay: ["숙소", "#c62f43"], air: ["공항", "#8a9aa5"], hospital: ["병원", "#d81b60"],
 };
 export const cat = (c: string) => CATS[c] || CATS.spot;
 
