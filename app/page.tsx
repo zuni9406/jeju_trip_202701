@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { currentRole } from "@/lib/auth";
-import { store } from "@/lib/store";
+import { loadTrip } from "@/lib/store";
 import TripApp from "@/components/TripApp";
 import { liveWeather } from "@/lib/weather";
 import type { Trip } from "@/lib/types";
@@ -21,7 +21,7 @@ export default async function Page() {
   if (!role) redirect("/login");
   let trip: { data: Trip; version: number };
   try {
-    trip = await store().getTrip();
+    trip = await loadTrip();
   } catch (e) {
     const o = (e && typeof e === "object" ? e : {}) as { message?: string; code?: string; details?: string };
     const msg = [o.code, o.message || String(e), o.details].filter(Boolean).join(" · ");

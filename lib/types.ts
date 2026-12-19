@@ -31,6 +31,8 @@ export type Trip = {
   food: { when: string; name: string; memo: string; state: string }[];
   budget: { k: string; plan: number; spent: number }[];
   survey: Survey[];
+  /** 적용된 데이터 보충 id (lib/patches.ts) */
+  applied?: string[];
 };
 
 export type Role = "family" | "editor";

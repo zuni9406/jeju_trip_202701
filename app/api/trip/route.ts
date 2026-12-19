@@ -1,12 +1,12 @@
 import { json, need } from "@/lib/api";
-import { store } from "@/lib/store";
+import { loadTrip, store } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   const r = await need("family");
   if (typeof r !== "string") return r;
-  return json(await store().getTrip());
+  return json(await loadTrip());
 }
 
 export async function PUT(req: Request) {

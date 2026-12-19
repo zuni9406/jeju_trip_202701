@@ -157,6 +157,17 @@ class FileStore implements Store {
   }
 }
 
+import { applyPatches } from "./patches";
+
+/** 여행 데이터를 읽고, 아직 적용 안 된 보충이 있으면 채워서 저장해요. */
+export async function loadTrip(): Promise<{ data: Trip; version: number }> {
+  const cur = await store().getTrip();
+  const next = applyPatches(cur.data);
+  if (!next) return cur;
+  const v = await store().saveTrip(next, cur.version);
+  return v === null ? store().getTrip() : { data: next, version: v };
+}
+
 let inst: Store | null = null;
 export function store(): Store {
   if (inst) return inst;
